@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 
+const COMPANY = 'GenZ Hospitality';
 const PHONE = '+92 321 5320492';
 const WA = 'https://wa.me/923215320492?text=Hello%20Chef%20Faiz%2C%20I%20would%20like%20to%20discuss%20my%20restaurant%20project.';
 
@@ -31,9 +32,17 @@ const skills = [
 
 const services = [
   ['Menu development', 'Menus built around your concept, your guests and your costs.'],
-  ['Recipe R&D and costing', 'Tested, standardised recipes with food cost under control.'],
+  ['Recipe development', 'Tested, standardised recipes that taste the same every time they are cooked.'],
+  ['Menu engineering', 'Find your best sellers and most profitable dishes, then shape the menu around them.'],
+  ['Food costing', 'Exact cost per plate, so every dish is priced to protect your margin.'],
   ['Kitchen setup and workflow', 'Layouts and stations that keep service fast and safe.'],
   ['Quality control and hygiene', 'QA/QC routines so every plate meets the same standard.'],
+  ['Inventory management', 'Stock control, par levels and waste tracking so nothing is over-ordered or lost.'],
+  ['POS system setup', 'Choosing and configuring the right POS so orders, billing and sales reports run smoothly.'],
+  ['Vendor arrangement', 'Reliable suppliers at fair prices, arranged and negotiated for your kitchen.'],
+  ['Packaging', 'Food packaging that keeps dishes fresh, travels well and looks good at the door.'],
+  ['Staff uniform design', 'Clean, practical kitchen and service uniforms that match your brand.'],
+  ['Brand design', 'Logo, colours and look that make your restaurant easy to recognise and remember.'],
   ['Staff hiring and training', 'Kitchen teams trained to work to one standard.'],
   ['Concept and launch support', 'Hands-on help from first idea to opening day.']
 ];
@@ -45,6 +54,15 @@ const projects = [
   ['Crumbits Restaurant', 'Consultancy project', 'Small bites with big personality. Recipes tested and refined until every crumb tastes as good as it sounds.'],
   ['Chunk N Cheese', 'Faisalabad, Pakistan', 'Five-plus years as Quality Control Executive, R&D Chef, Kitchen Manager and QA/QC Manager: new recipes, tight standards and a kitchen led from the front.'],
   ['L’Avenue Park', 'Salalah, Oman', 'Head Chef in the heart of Oman, leading the kitchen, the menu and the team with international standards.']
+];
+
+// [name, role, initials]
+// [name, role, photo, focus point so the face sits nicely in the arch]
+const team = [
+  ['Abdul Qadeer', 'Culinary Director', '/abdulqadeer.jpg', '50% 12%'],
+  ['M Naqash', 'Head of Accounts & Business', '/naqash.jpg', '50% 22%'],
+  ['Zia Ur Rehman', 'Procurement Manager', '/zia.jpg', '50% 15%'],
+  ['M Awais Nabeel', 'Software Engineer', '/awais.jfif', '50% 25%']
 ];
 
 export default function Home() {
@@ -60,12 +78,12 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
-  const links = [['About', '#about'], ['Journey', '#journey'], ['Skills', '#skills'], ['Consultancy', '#consultancy'], ['Contact', '#contact']];
+  const links = [['About', '#about'], ['Journey', '#journey'], ['Skills', '#skills'], ['Consultancy', '#consultancy'], ['Team', '#team'], ['Contact', '#contact']];
 
   return (
     <>
       <header className="nav">
-        <a href="#top" className="logo">Faiz Rasool</a>
+        <a href="#top" className="logo">{COMPANY}</a>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
         <nav className={open ? 'open' : ''}>
           {links.map(([t, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
@@ -76,9 +94,9 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="hero-text">
-            <p className="kicker">Chef and hospitality consultant</p>
+            <p className="kicker">{COMPANY} · Chef and hospitality consultant</p>
             <h1><span>Chef</span><span>Faiz</span><span>Rasool</span></h1>
-            <p className="lead">Eighteen years across the kitchens of Pakistan, Saudi Arabia and Oman. Now helping restaurant owners build concepts that work, taste great and make a profit.</p>
+            <p className="lead">Eighteen years across the kitchens of Pakistan, Saudi Arabia and Oman. Now, with {COMPANY}, helping restaurant owners build concepts that work, taste great and make a profit.</p>
             <div className="cta">
               <a className="btn" href={WA} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
               <a className="btn ghost" href="#journey">See my journey</a>
@@ -100,7 +118,7 @@ export default function Home() {
             <div className="rv">
               <p>Chef Faiz began in 2007 at Gymkhana Club, Faisalabad, and went on to Serena Hotels Faisalabad, Royal Palm Lahore and Avari Hotel Lahore.</p>
               <p>He then spent more than seven years with Mövenpick Hotels & Resorts in Saudi Arabia as Chef de Partie, where he learned international standards, hygiene and large-scale kitchen management.</p>
-              <p>Today he brings that international, hands-on experience to restaurant owners who want a concept that works.</p>
+              <p>Today, as CEO and Co-Founder of {COMPANY}, he brings that international, hands-on experience to restaurant owners who want a concept that works.</p>
             </div>
           </div>
           <div className="wrap stats">
@@ -138,7 +156,7 @@ export default function Home() {
               </div>
             </div>
 
-            <h3 className="sub rv">Services I provide</h3>
+            <h3 className="sub rv">Services We provide</h3>
             <div className="svc">
               {services.map(([t, d], i) => (
                 <article className="svc-card rv" key={t} style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
@@ -165,17 +183,48 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="team" className="sec team">
+          <div className="wrap">
+            <div className="team-head rv">
+              <h2>The team behind {COMPANY}</h2>
+              <p>Kitchen, finance, sourcing and technology, working together so your restaurant runs well from day one.</p>
+            </div>
+
+            <div className="org">
+              <article className="founder rv">
+                <div className="f-arch"><img src="/faiz-rasool.jpg" alt="Faiz Rasool, CEO and Co-Founder of GenZ Hospitality" /></div>
+                <h3>Faiz Rasool</h3>
+                <p className="f-role">CEO &amp; Co-Founder</p>
+              </article>
+
+              <div className="stem" aria-hidden="true" />
+
+            <div className="members rv">
+  {team.map(([name, role, photo, focus]) => (
+    <article className="member" key={name}>
+      <div className="m-arch">
+        <img src={photo} alt={`${name}, ${role} at ${COMPANY}`} style={{ objectPosition: focus }} />
+      </div>
+      <h4>{name}</h4>
+      <p>{role}</p>
+    </article>
+  ))}
+</div>
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="sec dark">
           <div className="wrap contact rv">
             <h2>Let’s build your next kitchen</h2>
             <p className="lead">Tell me about your restaurant and I will reply on WhatsApp.</p>
             <a className="btn big-btn" href={WA} target="_blank" rel="noopener noreferrer">WhatsApp {PHONE}</a>
-            <p className="loc">Based in Faisalabad, Pakistan</p>
+            <p className="loc">{COMPANY} · Based in Faisalabad, Pakistan</p>
           </div>
         </section>
       </main>
 
-      <footer className="foot">© {new Date().getFullYear()} Chef Faiz Rasool</footer>
+      <footer className="foot">© {new Date().getFullYear()} {COMPANY}</footer>
       <a className="fab" href={WA} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.3 2 11.6c0 1.9.6 3.6 1.6 5.1L2 22l5.5-1.5c1.3.6 2.8 1 4.5 1 5.5 0 10-4.300 10-9.700S17.500 2 12 2Z"/><circle cx="8" cy="11.600" r="1.200" fill="#F2E8D5"/><circle cx="12" cy="11.600" r="1.200" fill="#F2E8D5"/><circle cx="16" cy="11.600" r="1.200" fill="#F2E8D5"/></svg>
       </a>
