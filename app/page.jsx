@@ -48,12 +48,18 @@ const services = [
 ];
 
 const projects = [
-  ['Habbits', 'Consultancy project', 'A fresh concept shaped from the first idea to the first plate. Menu, flavour and kitchen flow, all built to keep guests coming back.'],
-  ['Double Restaurant', 'Consultancy project', 'Bold flavours, a sharp menu and a kitchen that runs like clockwork. Made to look good on the plate and on the balance sheet.'],
-  ['Eat Up Restaurant', 'Consultancy project', 'Comfort food done properly: crave-worthy dishes, steady quality and a team trained to serve every plate the same way.'],
-  ['Crumbits Restaurant', 'Consultancy project', 'Small bites with big personality. Recipes tested and refined until every crumb tastes as good as it sounds.'],
-  ['Chunk N Cheese', 'Faisalabad, Pakistan', 'Five-plus years as Quality Control Executive, R&D Chef, Kitchen Manager and QA/QC Manager: new recipes, tight standards and a kitchen led from the front.'],
-  ['L’Avenue Park', 'Salalah, Oman', 'Head Chef in the heart of Oman, leading the kitchen, the menu and the team with international standards.']
+  ['Habbits', 'Consultancy project', 'A fresh concept shaped from the first idea to the first plate. Menu, flavour and kitchen flow, all built to keep guests coming back.', ['Concept building', 'Menu development', 'Kitchen workflow']],
+  ['Double Restaurant', 'Consultancy project', 'Bold flavours, a sharp menu and a kitchen that runs like clockwork. Made to look good on the plate and on the balance sheet.', ['Menu engineering', 'Food costing', 'Staff training']],
+  ['Eat Up Restaurant', 'Consultancy project', 'Comfort food done properly: crave-worthy dishes, steady quality and a team trained to serve every plate the same way.', ['Recipe development', 'Quality control', 'Staff training']],
+  ['Crumbits Restaurant', 'Consultancy project', 'Small bites with big personality. Recipes tested and refined until every crumb tastes as good as it sounds.', ['Recipe development', 'Packaging', 'Brand design']],
+  ['Desi Table', 'Gujranwala, Pakistan', 'Honest desi flavours served the way a family table should be: generous, familiar and cooked the same great way every single night.', ['Recipe development', 'Food costing', 'Vendor arrangement', 'Staff training']],
+  ['Marinara', 'Gujranwala, Pakistan', 'A kitchen built around fire, sauce and timing. We set up the stations, the menu and the standards so every plate leaves the pass looking right.', ['Kitchen equipment', 'Kitchen setup', 'Menu development', 'Staff uniform design']],
+  ['Tao Pan', 'Lahore, Pakistan', 'A sharp, modern kitchen with a pace to match. Fast service, tight cost control and a brand that looks as good as the food tastes.', ['Menu engineering', 'POS system', 'Inventory', 'Brand design']],
+  ['Jade Cafe', 'Gujranwala & Multan, Pakistan', 'One cafe, two cities, one standard. We built the systems and the training that make both branches taste and feel exactly alike.', ['Staff training', 'POS system', 'Inventory', 'Brand design', 'Packaging']],
+  ['Nisa Sultan', 'Gujranwala, Pakistan', 'A restaurant with a royal sense of occasion. Every detail, from the menu to the uniforms, was shaped to feel special from the first greeting.', ['Menu development', 'Staff uniform design', 'Brand design', 'Vendor arrangement']],
+  ['Mastani By Jade Cafe', 'Multan, Pakistan', 'A sweet new chapter for the Jade family. A playful brand, a menu made to be shared and packaging that guests want to take home and photograph.', ['Concept building', 'Recipe development', 'Packaging', 'Brand design', 'Kitchen equipment']],
+  ['Chunk N Cheese', 'Faisalabad, Pakistan', 'Five-plus years as Quality Control Executive, R&D Chef, Kitchen Manager and QA/QC Manager: new recipes, tight standards and a kitchen led from the front.', ['QA/QC', 'Recipe R&D', 'Kitchen management']],
+  ['L’Avenue Park', 'Salalah, Oman', 'Head Chef in the heart of Oman, leading the kitchen, the menu and the team with international standards.', ['Menu leadership', 'Staff training', 'Kitchen operations']]
 ];
 
 // [name, role, initials]
